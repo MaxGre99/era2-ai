@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+	--color-era-bg: #0e0d0c;
+	--color-era-bg-1: #1a1917;
+	--color-era-bg-2: #242220;
+	--color-era-bg-3: #2e2b28;
+	--color-era-line: #3a3632;
+	--color-era-fg: #f0ece6;
+	--color-era-fg-dim: #b8b0a8;
+	--color-era-fg-mute: #8a8278;
+	--color-era-fg-low: #5a5450;
+	--color-era-accent: #e85420;
+	--color-era-accent-2: #c94118;
+	--color-era-accent-soft: #3d1a0d;
+	--color-era-accent-hi: #f47a52;
+	--color-era-destructive: #e8524a;
+	--color-era-border: #2e2b28;
+	--color-era-input: #1a1917;
+
+	--font-geist: 'Geist', 'Inter', system-ui, sans-serif;
+	--font-geist-mono: 'Geist Mono', 'Fira Code', monospace;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: var(--font-geist);
+	background-color: #0e0d0c;
+	color: #f0ece6;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+}
+
+#root {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: -200% 0;
+	}
+	100% {
+		background-position: 200% 0;
+	}
+}
+
+.skeleton {
+	background: linear-gradient(90deg, #1a1917 25%, #242220 50%, #1a1917 75%);
+	background-size: 200% 100%;
+	animation: shimmer 1.5s infinite;
+}
+
+/* Type icon colors — overrideable per theme */
+:root {
+	--icon-text-bg: rgba(30, 58, 138, 0.35);
+	--icon-text-color: #60a5fa;
+	--icon-image-bg: #3d1a0d;
+	--icon-image-color: #e85420;
+	--icon-video-bg: rgba(124, 45, 18, 0.35);
+	--icon-video-color: #fb923c;
+	--icon-audio-bg: rgba(88, 28, 135, 0.35);
+	--icon-audio-color: #c084fc;
+}
+
+/* Status badge colors — overrideable per theme */
+:root {
+	--status-queued-bg: #2e2b28;
+	--status-queued-text: #b8b0a8;
+	--status-queued-border: #3a3632;
+	--status-running-bg: #e85420;
+	--status-running-text: #ffffff;
+	--status-done-bg: rgba(6, 78, 59, 0.55);
+	--status-done-text: #34d399;
+	--status-done-border: #065f46;
+	--status-failed-bg: rgba(127, 29, 29, 0.55);
+	--status-failed-text: #f87171;
+	--status-failed-border: #991b1b;
+	--status-canceled-bg: #2e2b28;
+	--status-canceled-text: #5a5450;
+	--status-canceled-border: #3a3632;
+}
+
+/* Light theme overrides */
+html[data-theme='light'] {
+	--color-era-bg: #f7f5f2;
+	--color-era-bg-1: #ffffff;
+	--color-era-bg-2: #f0ede8;
+	--color-era-bg-3: #e8e4de;
+	--color-era-line: #d8d2ca;
+	--color-era-fg: #1a1714;
+	--color-era-fg-dim: #3d3830;
+	--color-era-fg-mute: #6b6358;
+	--color-era-fg-low: #a09890;
+	--color-era-accent: #e85420;
+	--color-era-accent-2: #c94118;
+	--color-era-accent-soft: #fde8e0;
+	--color-era-accent-hi: #f47a52;
+	--color-era-destructive: #e8524a;
+	--color-era-border: #d8d2ca;
+	--color-era-input: #ffffff;
+	background-color: #f7f5f2;
+	color: #1a1714;
+
+	--status-queued-bg: #ede9e4;
+	--status-queued-text: #5a5248;
+	--status-queued-border: #ccc6be;
+	--status-running-bg: #e85420;
+	--status-running-text: #ffffff;
+	--status-done-bg: #dcfce7;
+	--status-done-text: #15803d;
+	--status-done-border: #86efac;
+	--status-failed-bg: #fee2e2;
+	--status-failed-text: #b91c1c;
+	--status-failed-border: #fca5a5;
+	--status-canceled-bg: #ede9e4;
+	--status-canceled-text: #8a8278;
+	--status-canceled-border: #ccc6be;
+
+	--icon-text-bg: #dbeafe;
+	--icon-text-color: #1d4ed8;
+	--icon-image-bg: #fde8e0;
+	--icon-image-color: #c2410c;
+	--icon-video-bg: #ffedd5;
+	--icon-video-color: #c2410c;
+	--icon-audio-bg: #f3e8ff;
+	--icon-audio-color: #7e22ce;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
